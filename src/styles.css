@@ -1,0 +1,25 @@
+
+.layout {
+  display: flex;
+  height: 100vh;
+}
+.canvas {
+  flex: 2;
+  border-right: 1px solid #ddd;
+}
+.form-panel {
+  flex: 1;
+  padding: 20px;
+  border-right: 1px solid #ddd;
+}
+.test-panel {
+  width: 300px;
+  padding: 20px;
+}
+.result {
+  background: #222;
+  color: #0f0;
+  padding: 10px;
+  height: 200px;
+  overflow: auto;
+}

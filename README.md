@@ -1,70 +1,135 @@
-# Getting Started with Create React App
+# HR Workflow Designer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A mini low-code workflow builder designed for HR teams to create automation workflows such as onboarding, leave approvals, and document verification.  
+Built using **React**, **React Flow**, and **MSW** for mock backend APIs.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 1. Project Purpose
 
-### `npm start`
+The goal of this project is to evaluate the candidate’s ability to:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Architect a modular frontend system  
+- Design a visual workflow builder  
+- Handle graph-based data structures  
+- Build dynamic forms and state isolation  
+- Integrate a mock API layer  
+- Validate workflow logic  
+- Simulate workflow execution  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 2. High-Level Architecture
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+src/
+├── components/ → UI building blocks
+│ ├── WorkflowDesigner.jsx
+│ ├── Sidebar.jsx
+│ ├── NodeConfigPanel.jsx
+│ ├── WorkflowTesterPanel.jsx
+│ └── nodes/ → Node renderers for React Flow
+├── context/
+│ └── WorkflowContext.jsx → Central workflow state (nodes, edges, selected node)
+├── api/
+│ ├── automations.js
+│ └── simulate.js
+├── mocks/ → MSW mock API layer
+│ ├── browser.js
+│ └── handlers.js
+├── hooks/
+│ └── useNodeConfig.js → Dynamic node config logic
+├── styles/ → Optional CSS
+├── App.jsx
+└── index.js
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 3. Core Features
 
-### `npm run eject`
+- Workflow Canvas (React Flow)  
+- Node Configuration Panel  
+- Workflow Testing Panel  
+- Mock API Layer (MSW)  
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 4. Data Models
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Node Structure:**
+```json
+{
+  "id": "start-1",
+  "type": "start",
+  "position": { "x": 100, "y": 150 },
+  "data": { "title": "Start", "metadata": {} }
+}
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Edge Structure:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+{
+  "id": "e1-2",
+  "source": "start-1",
+  "target": "task-2",
+  "type": "default"
+}
 
-### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Workflow JSON (sent to /simulate):
 
-### Analyzing the Bundle Size
+{
+  "nodes": [...],
+  "edges": [...]
+}
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+5. How to Run
 
-### Making a Progressive Web App
+Install dependencies:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+npm install
 
-### Advanced Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Setup MSW:
 
-### Deployment
+npx msw init public/ --save
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
 
-### `npm run build` fails to minify
+Start the app:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+npm start
+
+6. Assumptions
+
+Only one Start Node is allowed
+
+Workflow must end with at least one End Node
+
+Cycles are not permitted (linear flows only)
+
+Automated node actions are fetched from /automations
+
+No backend is required; workflow stays in memory
+
+/simulate returns mock logs only
+
+Focus is on architecture and reasoning, not styling
+
+7. Future Enhancements
+
+Versioning workflows
+
+Saving workflows to backend
+
+Multiple conditions (branching flows)
+
+Parallel tasks
+
+Keyboard shortcuts (delete, undo/redo)
+
+Export/Import workflow JSON
+
+Role-based access control for nodes
+
